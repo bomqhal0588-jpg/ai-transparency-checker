@@ -928,6 +928,10 @@
                 progressText.innerText = "점검 완료 (5 / 5)";
                 progressText.style.background = "#d1fae5";
                 progressText.style.color = "#065f46";
+            } else if (answeredCount === 0) {
+                progressText.innerText = "점검 대기 중 (0 / 5)";
+                progressText.style.background = "#f1f5f9";
+                progressText.style.color = "var(--text-muted)";
             } else {
                 progressText.innerText = `점검 진행 중 (${answeredCount} / 5)`;
                 progressText.style.background = "#f1f5f9";
@@ -1062,7 +1066,7 @@
         const resultBox = document.getElementById("result-box");
         const resultContent = document.getElementById("result-content");
         resultContent.style.display = "none";
-        document.body.appendChild(resultContent); // Safely move it back out
+        document.querySelector('.result-section').appendChild(resultContent); // 원래 위치(result-section)로 복원
 
         resultBox.className = "result-container empty";
         resultBox.innerHTML = `
